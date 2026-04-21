@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Миний Сонирхолтой Тоглоом</title>
+    <style>
+        canvas { background: #eee; display: block; margin: 0 auto; border: 4px solid #333; cursor: none; }
+        body { background-color: #222; color: white; font-family: Arial, sans-serif; text-align: center; }
+    </script>
+</head>
+<body>
+
+    <h1>Миний Анхны Вэб Тоглоом</h1>
+    <canvas id="myCanvas" width="480" height="320"></canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+        
+        let x = canvas.width / 2;
+        let y = canvas.height - 30;
+        let dx = 2;
+        let dy = -2;
+        const ballRadius = 10;
+        let ballColor = "#0095DD";
+        let score = 0;
+
+        let paddleHeight = 10;
+        let paddleWidth = 90;
+        let paddleX = (canvas.width - paddleWidth) / 2;
+
+        document.addEventListener("mousemove", mouseMoveHandler, false);
+
+        function mouseMoveHandler(e) {
+            let relativeX = e.clientX - canvas.offsetLeft;
+            if(relativeX > 0 && relativeX < canvas.width) {
+                paddleX = relativeX - paddleWidth / 2;
+            }
+        }
+
+        function changeColor() {
+            const colors = ["#FF5733", "#33FF57", "#3357FF", "#F333FF", "#FFF333", "#33FFF3"];
+            ballColor = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function drawBall() {
+            ctx.beginPath();
+            ctx.arc(x, y, ballRadius, 0, Math.PI * 2);
+            ctx.fillStyle = ballColor;
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function drawPaddle() {
+            ctx.beginPath();
+            ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
+            ctx.fillStyle = "#333";
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function drawScore() {
+            ctx.font = "18px Arial";
+            ctx.fillStyle = "#0095DD";
+            ctx.fillText("Оноо: " + score, 8, 20);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawBall();
+            drawPaddle();
+            drawScore();
+
+            if (x + dx > canvas.width - ballRadius || x + dx < ballRadius) {
+                dx = -dx;
+                changeColor();
+            }
+            if (y + dy < ballRadius) {
+                dy = -dy;
+                changeColor();
+            } else if (y + dy > canvas.height - ballRadius) {
+                if (x > paddleX && x < paddleX + paddleWidth) {
+                    dy = -dy;
+                    score++;
+                    dx *= 1.05; // Хурд нэмэх
+                    dy *= 1.05;
+                    changeColor();
+                } else {
+                    alert("ТОГЛООМ ДУУСЛАА! ТАНЫ ОНОО: " + score);
+                    document.location.reload();
+                    return;
+                }
+            }
+
+            x += dx;
+            y += dy;
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>
+Write to Chinbiligt Fushiguro
